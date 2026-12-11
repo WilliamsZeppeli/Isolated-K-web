@@ -1,0 +1,15 @@
+{$SITE_ADDRESS} {
+    root * {$SITE_ROOT:/srv}
+    encode zstd gzip
+    header X-Content-Type-Options nosniff
+    header Referrer-Policy strict-origin-when-cross-origin
+
+    # Serve both /unete and /unete.html; missing resources stay real 404s.
+    try_files {path} {path}.html
+    file_server
+}
+
+# Internal health probe, not published by Compose.
+:8081 {
+    respond /healthz "ok" 200
+}
